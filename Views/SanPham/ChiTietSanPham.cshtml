@@ -1,0 +1,35 @@
+﻿@model IEnumerable<LTW_Tuan6_DoNhatTruong_2001207208.Models.SanPham>
+
+@{
+    ViewBag.Title = "ChiTietSanPham";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã SP</th>
+            <th>Tên SP</th>
+            <th>Giá</th>
+            <th>Ghi chú</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sp in Model)
+        {
+            <tr>
+                <td>@sp.maSP</td>
+                <td>@sp.tenSP</td>
+                <td>@sp.gia</td>
+                <td>@sp.ghiChu</td>
+                <td>
+                <a href="@Url.Action("Detail", "SanPham", new { id = sp.maSP })"
+                   class="btn btn-sm btn-primary">
+                    Xem chi tiết
+                </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

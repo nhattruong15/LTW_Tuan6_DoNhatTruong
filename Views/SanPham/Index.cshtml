@@ -1,0 +1,48 @@
+﻿@model IEnumerable<LTW_Tuan6_DoNhatTruong_2001207208.Models.SanPham>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+
+    
+<main>
+    <div class="container">
+        <h2 class="section-title">Danh Sách Sản Phẩm</h2>
+
+        <div class="table-controls">
+            <input type="text" class="search-box" placeholder="Tìm kiếm sản phẩm..." onkeyup="filterTable()">
+            <button class="card-button" onclick="showPage('home')">Thêm Sản Phẩm</button>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mã sản phẩm</th>
+                        <th>Tên Sản Phẩm</th>
+                        <th>Mã Loại</th>
+                        <th>Mã Nhà Sản Xuất</th>
+                        <th>Gía</th>
+                        <th>Ghi chú</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    @foreach(var i in Model)
+                    {
+                    <tr>
+                        <td>@i.maSP</td>
+                        <td>@i.tenSP</td>
+                        <td>@i.maLoai</td>
+                        <td>@i.maNSX</td>
+                        <td>@i.gia</td>
+                        <td>@i.ghiChu</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>

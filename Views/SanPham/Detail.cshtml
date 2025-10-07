@@ -1,0 +1,28 @@
+﻿@model LTW_Tuan6_DoNhatTruong_2001207208.Models.SanPham
+
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+
+<div class="card shadow mt-4">
+<div class="row g-0">
+    <div class="col-md-4">
+        <img src="~/Images/@Model.hinh" class="img-fluid rounded-start" alt="@Model.tenSP" />
+    </div>
+    <div class="col-md-8">
+        <div class="card-body">
+            <h2 class="card-title">@Model.tenSP</h2>
+            <p class="card-text"><strong>Mã sản phẩm:</strong> @Model.maSP</p>
+            <p class="card-text"><strong>Giá:</strong> @Model.gia VNĐ</p>
+            <p class="card-text"><strong>Mô tả:</strong> @Model.ghiChu</p>
+            <a href="@Url.Action("Index","SanPham")" class="btn btn-secondary mt-2">Quay lại</a>
+        </div>
+    </div>
+</div>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
